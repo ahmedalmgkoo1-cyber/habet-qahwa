@@ -36,11 +36,11 @@ th{background:#f59e0b}
 <div class="card" style="width:100%;max-width:380px;text-align:center">
 <div style="font-size:60px">☕</div>
 <h2 style="color:#f59e0b">حبة قهوة ☁️</h2>
-<p style="font-size:12px;color:#4ade80">V17 - كامل - زي V16 بالظبط + تصليح المخزون</p>
+<p style="font-size:12px;color:#4ade80">V17 </p>
 <p>اكتب الباسورد ودوس دخول</p>
 <input id="pass" type="tel" placeholder="اكتب الباسورد هنا" style="text-align:center;font-size:24px">
 <button class="buy" style="font-size:20px;padding:16px" onclick="var p=document.getElementById('pass').value.trim();if(p=='1234'){document.getElementById('login').style.display='none';document.getElementById('app').style.display='block';window.isManager=true;document.getElementById('setBtn').style.display='inline-block';}else if(p=='1111'||p=='2222'){document.getElementById('login').style.display='none';document.getElementById('app').style.display='block';window.isManager=false;}else{alert('باسورد غلط')}">دخول ✅</button>
-<p style="font-size:13px;color:#f59e0b">المدير 1234 - كاشير 1111 / 2222</p>
+<p style="font-size:13px;color:#f59e0b"></p>
 </div>
 </div>
 <div id="app" style="display:none">
@@ -621,6 +621,18 @@ function addMoney(){var d=document.getElementById('mDesc').value;var a=Number(do
 function addPhone(){phones.push({name:document.getElementById('pName').value,phone:document.getElementById('pPhone').value,type:document.getElementById('pType').value,note:document.getElementById('pNote').value});renderAll();syncUp();alert('تم ✅');}
 renderItems();
 syncDown();
+function renderItems(){
+var q=(document.getElementById('search').value||'').toLowerCase();
+var h='';
+for(var i=0;i<items.length;i++){
+var it=items[i];
+if(curCat!='all'&&it[3]!=curCat)continue;
+if(it[0].toLowerCase().indexOf(q)==-1)continue;
+var tag=it[3]=='take'?' 🥡 تيك أواي':it[3]=='hot'?' 🍵 إزاز':it[3]=='mill'?' 🏭 مطحنة':'';
+h+='<div class="item" onclick="addCart('+i+')"><b>'+it[0]+'</b><br>'+it[2]+' ج<br><small>'+(window.isManager?'تكلفة '+it[1]+' | ربح '+(it[2]-it[1]):'')+tag+'</small></div>';
+}
+document.getElementById('itemsGrid').innerHTML=h;
+}  
 </script>
 </body>
 </html>
