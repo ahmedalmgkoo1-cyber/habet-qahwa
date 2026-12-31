@@ -3,15 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>حبة قهوة V15</title>
+<title>حبة قهوة V16</title>
 <style>
 body{margin:0;font-family:system-ui;background:#1a0f0a;color:#fff}
 header{position:sticky;top:0;background:#000;padding:10px;display:flex;gap:6px;flex-wrap:wrap}
 button{border:0;border-radius:20px;padding:10px 12px;font-weight:bold;cursor:pointer;background:#2b1d12;color:#fff}
 button.on{background:#f59e0b;color:#000}
 button.buy{background:#f59e0b;color:#000;width:100%;padding:14px}
+button.green{background:#22c55e;width:100%;padding:14px;margin-top:8px}
+button.red{background:#ff4444;width:100%;padding:14px;margin-top:8px}
 .card{background:#2b1d12;margin:10px;border-radius:14px;padding:14px}
-input,select{width:100%;padding:14px;border-radius:10px;border:0;margin:5px 0;font-size:18px}
+input,select{width:100%;padding:14px;border-radius:10px;border:0;margin:5px 0;font-size:16px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .item{background:#3a2414;border-radius:12px;padding:12px;text-align:center;cursor:pointer}
 .item b{color:#f59e0b}
@@ -25,6 +27,8 @@ th{background:#f59e0b}
 .cat.on{background:#f59e0b;color:#000}
 .box{background:#222;padding:12px;border-radius:10px;margin:5px 0}
 .small{font-size:12px;color:#ccc}
+.pay{padding:10px;border-radius:20px;cursor:pointer;background:#3a2414}
+.pay.on{background:#22c55e;color:#000}
 </style>
 </head>
 <body>
@@ -32,25 +36,27 @@ th{background:#f59e0b}
 <div class="card" style="width:100%;max-width:380px;text-align:center">
 <div style="font-size:60px">☕</div>
 <h2 style="color:#f59e0b">حبة قهوة ☁️</h2>
-<p style="font-size:12px;color:#4ade80">V15 - الدخول مباشر</p>
+<p style="font-size:12px;color:#4ade80">V16 - كامل</p>
 <p>اكتب الباسورد ودوس دخول</p>
 <input id="pass" type="tel" placeholder="اكتب الباسورد هنا" style="text-align:center;font-size:24px">
 <button class="buy" style="font-size:20px;padding:16px" onclick="var p=document.getElementById('pass').value.trim();if(p=='1234'||p=='1111'||p=='2222'){document.getElementById('login').style.display='none';document.getElementById('app').style.display='block';}else{alert('باسورد غلط')}">دخول ✅</button>
-<p style="font-size:13px;color:#f59e0b">تحديث البرنامج: 1 / 1 / 2030</p>
+<p style="font-size:13px;color:#f59e0b">تحديث: 1 / 1 / 2030</p>
 </div>
-</div><div id="app" style="display:none">
+</div>
+<div id="app" style="display:none">
 <header>
-<b>☕ حبة قهوة V15</b>
-<span style="background:#f59e0b;color:#000;padding:4px 8px;border-radius:10px;font-size:12px">المدير</span>
+<b>☕ حبة قهوة V16</b>
 <button class="on" onclick="show('sale',this)">بيع</button>
 <button onclick="show('items',this)">أصناف</button>
 <button onclick="show('stock',this)">مخزون</button>
 <button onclick="show('buy',this)">موردين</button>
 <button onclick="show('cust',this)">عملاء</button>
 <button onclick="show('exp',this)">مصروفات</button>
-<button onclick="show('shift',this)">تقفيل شيفت</button>
+<button onclick="show('shift',this)">شيفت</button>
 <button onclick="show('rep',this)">تقارير</button>
-<button onclick="show('set',this)">إعدادات</button>
+<button onclick="show('emp',this)">موظفين</button>
+<button onclick="show('money',this)">خزنة</button>
+<button onclick="show('phone',this)">تليفونات</button>
 <button onclick="location.reload()">خروج</button>
 </header>
 <div id="sale" class="page">
@@ -60,6 +66,7 @@ th{background:#f59e0b}
 <span class="cat" onclick="setCat('cold',this)">🧊 ساقع</span>
 <span class="cat" onclick="setCat('snack',this)">🍿 سناكس</span>
 <span class="cat" onclick="setCat('mill',this)">🏭 مطحنة</span>
+<span class="cat" onclick="setCat('take',this)">🥡 تيك أواي</span>
 <span class="cat" onclick="setCat('all',this)">الكل</span>
 </div>
 <input id="search" placeholder="دور على صنف..." oninput="renderItems()">
@@ -72,19 +79,28 @@ th{background:#f59e0b}
 <input id="disc" type="number" placeholder="خصم" oninput="renderCart()">
 <input id="custName" placeholder="اسم العميل">
 </div>
+<b>طريقة الدفع:</b>
+<div style="display:flex;gap:6px;margin:8px 0">
+<span class="pay on" id="payCash" onclick="setPay('كاش',this)">💵 كاش</span>
+<span class="pay" onclick="setPay('فودافون كاش',this)">📱 فودافون كاش</span>
+<span class="pay" onclick="setPay('انستا باي',this)">🏦 انستا باي</span>
+</div>
 <div class="big" id="total">0 ج</div>
 <div class="small" id="costLbl"></div>
 <button class="buy" onclick="checkout()">بيع ✅ - هينقص من المخزون</button>
-<button onclick="window.print()" style="background:#22c55e;width:100%;padding:14px;margin-top:8px">طباعة 🖨️</button>
-<button onclick="cart=[];renderCart()" style="background:#ff4444;width:100%;padding:14px;margin-top:8px">إلغاء ❌</button>
+<button class="green" onclick="window.print()">طباعة 🖨️</button>
+<button class="red" onclick="cart=[];renderCart()">إلغاء ❌</button>
 </div>
-</div>
-<div id="items" class="page" style="display:none">
 <div class="card">
-<b>الأصناف</b>
+<b>🧾 فواتير اليوم - تقدر تعدل عليها</b>
+<div id="todayInvoices"></div>
+</div>
+</div><div id="items" class="page" style="display:none">
+<div class="card">
+<b>الأصناف - عادي + تيك أواي</b>
 <div id="itemsTable"></div>
 <hr>
-<input id="nName" placeholder="اسم الصنف">
+<input id="nName" placeholder="اسم الصنف - مثال: شاي تيك أواي">
 <div class="row">
 <input id="nCost" type="number" placeholder="تمن الشراء">
 <input id="nPrice" type="number" placeholder="تمن البيع">
@@ -98,17 +114,22 @@ th{background:#f59e0b}
 <input id="nCup" type="number" placeholder="كوبايات">
 </div>
 <select id="nCat">
-<option value="hot">سخن</option>
+<option value="hot">سخن - كوباية إزاز</option>
 <option value="cold">ساقع</option>
 <option value="snack">سناكس</option>
 <option value="mill">مطحنة</option>
+<option value="take">تيك أواي - كوباية تيك أواي</option>
 </select>
 <button class="buy" onclick="addItem()">إضافة صنف +</button>
 </div>
-</div><div id="stock" class="page" style="display:none">
+</div>
+<div id="stock" class="page" style="display:none">
 <div class="card">
-<b>المخزون</b>
+<b>المخزون + سجل الحركات</b>
 <div id="stockBox"></div>
+<hr>
+<b>📦 سجل حركات المخزون - مين دخل ومين خرج وامتى</b>
+<div id="stockLog"></div>
 <hr>
 <input id="sNameInput" placeholder="اسم الصنف">
 <input id="sQty" type="number" placeholder="الكمية">
@@ -117,9 +138,9 @@ th{background:#f59e0b}
 </div>
 <div id="buy" class="page" style="display:none">
 <div class="card">
-<b>الموردين - بيزود المخزون ✅</b>
+<b>الموردين - فواتير الشراء</b>
 <table>
-<tr><th>التاريخ</th><th>الصنف</th><th>الكمية</th><th>الإجمالي</th></tr>
+<tr><th>التاريخ</th><th>الصنف</th><th>الكمية</th><th>الإجمالي</th><th>مدفوع</th><th>باقي</th></tr>
 <tbody id="buyBody"></tbody>
 </table>
 <hr>
@@ -128,18 +149,32 @@ th{background:#f59e0b}
 <input id="bQty" type="number" placeholder="الكمية">
 <input id="bCost" type="number" placeholder="تمن الشراء">
 </div>
-<button class="buy" onclick="addBuy()">إضافة + وتزويد المخزون ✅</button>
+<div class="row">
+<input id="bPaid" type="number" placeholder="دفعت كام؟">
+<input id="bSup" placeholder="اسم المورد">
+</div>
+<button class="buy" onclick="addBuy()">إضافة فاتورة + وتزويد المخزون ✅</button>
+<hr>
+<b>↩️ مرتجع للمورد</b>
+<input id="rName" placeholder="اسم الصنف المرتجع">
+<div class="row">
+<input id="rQty" type="number" placeholder="الكمية">
+<input id="rReason" placeholder="سبب المرتجع">
+</div>
+<button class="red" onclick="addReturn()">مرتجع للمورد ↩️</button>
+<div id="returnList"></div>
 </div>
 </div>
 <div id="cust" class="page" style="display:none">
 <div class="card">
-<b>العملاء والديون</b>
+<b>العملاء والديون + أرقامهم</b>
 <div id="custList"></div>
 <hr>
 <input id="dName" placeholder="اسم الزبون">
 <input id="dAmt" type="number" placeholder="المبلغ">
+<input id="dPhone" placeholder="رقم تليفون الزبون">
 <button class="buy" onclick="addDebt()">إضافة دين +</button>
-<button onclick="payDebt()" style="background:#22c55e;width:100%;padding:12px;margin-top:8px">دفع دين ✅</button>
+<button class="green" onclick="payDebt()">دفع دين ✅</button>
 </div>
 </div>
 <div id="exp" class="page" style="display:none">
@@ -153,56 +188,131 @@ th{background:#f59e0b}
 </div>
 <div id="shift" class="page" style="display:none">
 <div class="card">
-<b>تقفيل شيفت</b>
+<b>تقفيل شيفت - بالتفصيل</b>
 <input id="openCash" type="number" placeholder="افتتاح الدرج" onchange="saveOpen()">
 <div id="shiftBox"></div>
+<b>باع ايه النهاردة؟</b>
 <div id="shiftDetails"></div>
+<b>💵 كاش: <span id="cashTotal">0</span> | 📱 فودافون: <span id="vodaTotal">0</span> | 🏦 انستا: <span id="instaTotal">0</span></b>
+<br><br>
 <button class="buy" onclick="closeShift()">تقفيل شيفت ✅</button>
 <hr>
 <b>شيفتات قديمة</b>
 <div id="oldShifts"></div>
 </div>
-</div>
-<div id="rep" class="page" style="display:none">
+</div><div id="rep" class="page" style="display:none">
 <div class="card">
-<b>تقارير</b>
+<b>📊 تقارير - 31 تقرير</b>
+<div class="row">
+<button onclick="setRep('today')">اليوم</button>
+<button onclick="setRep('week')">الأسبوع</button>
+<button onclick="setRep('month')">الشهر</button>
+</div>
 <div id="repBox"></div>
-</div>
-</div>
-<div id="set" class="page" style="display:none">
-<div class="card">
-<b>إعدادات</b>
-<div id="usersBox"></div>
 <hr>
-<input id="nuName" placeholder="اسم مستخدم جديد">
-<input id="nuPass" type="number" placeholder="الباسورد">
-<button onclick="addUser()">إضافة مستخدم +</button>
+<b>🏆 الأكثر مبيعاً</b>
+<div id="topItems"></div>
+<hr>
+<b>⚠️ هيخلص قريب - أقل من 10</b>
+<div id="lowStock"></div>
+<hr>
+<b>📦 كشف حساب صنف</b>
+<input id="itemSearch" placeholder="اكتب اسم الصنف - مثال: اندومي" oninput="itemStatement()">
+<div id="itemStatement"></div>
+</div>
+</div>
+<div id="emp" class="page" style="display:none">
+<div class="card">
+<b>👨‍💼 الموظفين</b>
+<div id="empList"></div>
+<hr>
+<input id="empName" placeholder="اسم الموظف الجديد">
+<div class="row">
+<input id="empPhone" placeholder="رقم تليفونه">
+<input id="empSalary" type="number" placeholder="الراتب">
+</div>
+<input id="empRole" placeholder="وظيفته - كاشير / عامل">
+<button class="buy" onclick="addEmp()">إضافة موظف +</button>
+<hr>
+<b>💰 نزّل راتب</b>
+<input id="salName" placeholder="اسم الموظف">
+<input id="salAmt" type="number" placeholder="مبلغ الراتب">
+<button class="green" onclick="paySalary()">نزّل راتب ✅</button>
+<div id="salaryLog"></div>
+</div>
+</div>
+<div id="money" class="page" style="display:none">
+<div class="card">
+<b>💰 الخزنة ورأس المال - حسابات عامة</b>
+<div class="row">
+<input id="capInput" type="number" placeholder="رأس المال">
+<button onclick="setCapital()">حفظ رأس المال</button>
+</div>
+<div id="moneyBox"></div>
+<hr>
+<b>📒 كشف حساب الخزنة</b>
+<div id="moneyLog"></div>
+<hr>
+<b>➕ إضافة فلوس للخزنة / ➖ سحب</b>
+<input id="mDesc" placeholder="البيان - مثال: إضافة من المدير">
+<input id="mAmt" type="number" placeholder="المبلغ - موجب إضافة / سالب سحب">
+<button class="buy" onclick="addMoney()">حفظ في الخزنة ✅</button>
+</div>
+</div>
+<div id="phone" class="page" style="display:none">
+<div class="card">
+<b>📞 دليل التليفونات - مديرين / موردين / عملاء / كاشيرية</b>
+<input id="phoneSearch" placeholder="دور بالاسم... مثال: أحمد" oninput="renderPhones()">
+<div id="phoneList"></div>
+<hr>
+<input id="pName" placeholder="الاسم">
+<div class="row">
+<input id="pPhone" placeholder="رقم التليفون">
+<select id="pType">
+<option>مورد</option>
+<option>عميل</option>
+<option>كاشير</option>
+<option>مدير</option>
+<option>عامل</option>
+</select>
+</div>
+<input id="pNote" placeholder="ملحوظة - عليه كام / ليه كام">
+<button class="buy" onclick="addPhone()">إضافة رقم +</button>
 </div>
 </div>
 </div><script>
 var DB='https://habet-qahwa-default-rtdb.firebaseio.com';
 var curCat='hot';
+var curPay='كاش';
+var curRep='today';
 var cart=[];
 var items=[
-["شاي",4,10,"hot",0,5,0,1],
-["شاي باللبن",8,20,"hot",0,5,50,1],
-["قهوة تركي",8,20,"hot",7,5,0,1],
-["نسكافيه",10,25,"hot",0,5,0,1],
-["كابتشينو",18,40,"hot",7,5,80,1],
+["شاي",4,10,"hot",0,5,0,0],
+["شاي تيك أواي",7,15,"take",0,5,0,1],
+["شاي باللبن",8,20,"hot",0,5,50,0],
+["شاي باللبن تيك أواي",11,25,"take",0,5,50,1],
+["قهوة تركي",8,20,"hot",7,5,0,0],
+["قهوة تركي تيك أواي",11,25,"take",7,5,0,1],
+["نسكافيه",10,25,"hot",0,5,0,0],
+["نسكافيه تيك أواي",13,30,"take",0,5,0,1],
+["كابتشينو",18,40,"hot",7,5,80,0],
+["كابتشينو تيك أواي",21,45,"take",7,5,80,1],
 ["اسبريسو",15,35,"hot",7,0,0,0],
-["ينسون",4,10,"hot",0,5,0,1],
-["نعناع",4,10,"hot",0,5,0,1],
-["كركديه",6,15,"hot",0,5,0,1],
-["عناب",8,20,"hot",0,5,0,1],
-["سحلب",12,30,"hot",0,10,80,1],
-["لاتيه",18,40,"hot",7,5,100,1],
-["كاكاو",12,30,"hot",0,10,50,1],
+["اسبريسو تيك أواي",18,40,"take",7,0,0,1],
+["ينسون",4,10,"hot",0,5,0,0],
+["نعناع",4,10,"hot",0,5,0,0],
+["كركديه",6,15,"hot",0,5,0,0],
+["عناب",8,20,"hot",0,5,0,0],
+["سحلب",12,30,"hot",0,10,80,0],
+["لاتيه",18,40,"hot",7,5,100,0],
+["كاكاو",12,30,"hot",0,10,50,0],
 ["ميلك شيك",22,50,"cold",0,10,150,1],
 ["عصير مانجو",18,40,"cold",0,10,0,1],
 ["مياه صغيرة",4,7,"cold",0,0,0,0],
 ["كانز",13,20,"cold",0,0,0,0],
 ["مكاتو",13,30,"cold",7,5,50,1],
 ["اندومي",8,15,"snack",0,0,0,0],
+["اندومي تيك أواي",11,20,"take",0,0,0,0],
 ["بسكوت",6,10,"snack",0,0,0,0],
 ["شيبسي",6,10,"snack",0,0,0,0],
 ["شيبسي صغير",3,5,"snack",0,0,0,0],
@@ -213,19 +323,22 @@ var items=[
 ["بن تركي - ربع",112,150,"mill",250,0,0,0],
 ["بن تركي - تمن",56,75,"mill",125,0,0,0]
 ];
-var stock=[];
+var stock=[["بن",5000],["سكر",5000],["لبن",5000],["كوباية",500],["كوباية تيك أواي",500],["شاي",100],["قهوة",100],["اندومي",100]];
 var buys=[];
 var debts=[];
 var exps=[];
 var salesLog=[];
 var shifts=[];
+var stockLog=[];
+var returns=[];
+var emps=[];
+var salaries=[];
+var phones=[{name:"أحمد - مورد بن",phone:"01000000000",type:"مورد",note:"مورد بن رئيسي"}];
+var moneyLog=[];
+var capital=0;
 var openCash=0;
 var dayExp=0;
-var users=[
-{name:'المدير',pass:'1234',role:'manager'},
-{name:'كاشير 1',pass:'1111',role:'cashier'},
-{name:'كاشير 2',pass:'2222',role:'cashier'}
-];
+var users=[{name:'المدير',pass:'1234',role:'manager'},{name:'كاشير 1',pass:'1111',role:'cashier'},{name:'كاشير 2',pass:'2222',role:'cashier'}];
 function today(){return new Date().toLocaleDateString('ar-EG')}
 function clean(n){
 n=(n||'').trim();
@@ -245,22 +358,227 @@ return n||'صنف';
 }
 function syncUp(){
 try{
-fetch(DB+'/cafe3.json',{method:'PUT',body:JSON.stringify({items:items,buys:buys,debts:debts,exps:exps,salesLog:salesLog,shifts:shifts,openCash:openCash,users:users,stock:stock})});
+fetch(DB+'/cafe16.json',{method:'PUT',body:JSON.stringify({items:items,buys:buys,debts:debts,exps:exps,salesLog:salesLog,shifts:shifts,openCash:openCash,users:users,stock:stock,stockLog:stockLog,returns:returns,emps:emps,salaries:salaries,phones:phones,moneyLog:moneyLog,capital:capital})});
 }catch(e){}
 }
 function syncDown(){
-fetch(DB+'/cafe3.json').then(function(r){return r.json()}).then(function(d){
+fetch(DB+'/cafe16.json').then(function(r){return r.json()}).then(function(d){
 if(d&&d.items&&d.stock&&Array.isArray(d.items)){
-items=d.items;
-buys=d.buys||[];
-debts=d.debts||[];
-exps=d.exps||[];
-salesLog=d.salesLog||[];
-shifts=d.shifts||[];
-openCash=d.openCash||0;
-stock=d.stock;
-renderAll();
-renderItems();
+items=d.items;buys=d.buys||[];debts=d.debts||[];exps=d.exps||[];salesLog=d.salesLog||[];shifts=d.shifts||[];openCash=d.openCash||0;stock=d.stock;stockLog=d.stockLog||[];returns=d.returns||[];emps=d.emps||[];salaries=d.salaries||[];phones=d.phones||phones;moneyLog=d.moneyLog||[];capital=d.capital||0;
+renderAll();renderItems();
 }
 }).catch(function(e){});
 }
+function setPay(p,el){
+curPay=p;
+var ps=document.querySelectorAll('.pay');
+for(var i=0;i<ps.length;i++)ps[i].classList.remove('on');
+el.classList.add('on');
+}
+function setRep(r){curRep=r;renderAll();}function show(id,btn){
+var ps=document.querySelectorAll('.page');
+for(var i=0;i<ps.length;i++)ps[i].style.display='none';
+document.getElementById(id).style.display='block';
+var bs=document.querySelectorAll('header button');
+for(var j=0;j<bs.length;j++)bs[j].classList.remove('on');
+if(btn)btn.classList.add('on');
+renderAll();
+}
+function setCat(c,el){
+curCat=c;
+var cs=document.querySelectorAll('.cat');
+for(var i=0;i<cs.length;i++)cs[i].classList.remove('on');
+el.classList.add('on');
+renderItems();
+}
+function renderItems(){
+var q=(document.getElementById('search').value||'').toLowerCase();
+var h='';
+for(var i=0;i<items.length;i++){
+var it=items[i];
+if(curCat!='all'&&it[3]!=curCat)continue;
+if(it[0].indexOf(q)==-1)continue;
+var tag=it[3]=='take'?' 🥡 تيك أواي - كوباية تيك أواي':it[3]=='hot'?' 🍵 إزاز':'';
+h+='<div class="item" onclick="addCart('+i+')"><b>'+it[0]+'</b><br>'+it[2]+' ج<br><small>تكلفة '+it[1]+' | ربح '+(it[2]-it[1])+tag+'</small></div>';
+}
+document.getElementById('itemsGrid').innerHTML=h;
+}
+function addCart(i){cart.push(items[i]);renderCart();}
+function renderCart(){
+var disc=Number(document.getElementById('disc').value||0);
+var t=0;var cost=0;
+for(var i=0;i<cart.length;i++){t+=cart[i][2]||0;cost+=cart[i][1]||0;}
+t-=disc;if(t<0)t=0;
+var ch='';
+for(var j=0;j<cart.length;j++)ch+=cart[j][0]+' - '+(cart[j][2]||0)+' ج<br>';
+document.getElementById('cart').innerHTML=cart.length?ch:'لسه مفيش حاجة';
+document.getElementById('total').innerText='الإجمالي: '+t+' ج';
+document.getElementById('costLbl').innerText='تكلفة: '+cost+' | ربح: '+(t-cost)+' | الدفع: '+curPay;
+}
+function deduct(name,amt,note){
+var cn=clean(name);
+for(var i=0;i<stock.length;i++){
+if(clean(stock[i][0])==cn){stock[i][1]=Math.max(0,stock[i][1]-amt);stockLog.push(today()+' '+new Date().toLocaleTimeString('ar-EG')+' - خرج: '+amt+' '+cn+' - '+note);return;}
+}
+}
+function deductK(k,amt,note){
+for(var i=0;i<stock.length;i++){
+if(clean(stock[i][0]).indexOf(k)>-1){stock[i][1]=Math.max(0,stock[i][1]-amt);stockLog.push(today()+' - خرج: '+amt+' '+stock[i][0]+' - '+note);}
+}
+}
+function addToStock(name,qty,note){
+var cn=clean(name);
+for(var i=0;i<stock.length;i++){
+if(clean(stock[i][0])==cn){stock[i][1]+=qty;stockLog.push(today()+' - دخل: '+qty+' '+cn+' - '+note);return;}
+}
+stock.push([cn,qty]);stockLog.push(today()+' - دخل: '+qty+' '+cn+' - '+note);
+}
+function checkout(){
+if(!cart.length)return;
+var disc=Number(document.getElementById('disc').value||0);
+var t=0;var cost=0;
+for(var i=0;i<cart.length;i++){t+=cart[i][2]||0;cost+=cart[i][1]||0;}
+t-=disc;
+for(var j=0;j<cart.length;j++){
+var c=cart[j];
+var base=(c[0]||'').replace(' تيك أواي','').replace(' صغير','').replace(' - كيلو','').replace(' - نص','').replace(' - ربع','').replace(' - تمن','');
+deduct(base,1,'بيع: '+c[0]);
+if(c[4])deductK('بن',c[4],'بيع: '+c[0]);
+if(c[5])deductK('سكر',c[5],'بيع: '+c[0]);
+if(c[6])deductK('لبن',c[6],'بيع: '+c[0]);
+if(c[7])deductK('كوب',c[7],'بيع: '+c[0]);
+if(c[3]=='take')deductK('تيك',1,'كوباية تيك أواي');
+}
+var names=[];
+for(var k=0;k<cart.length;k++)names.push(cart[k][0]);
+var cust=document.getElementById('custName').value||'زبون';
+salesLog.push({date:today(),time:new Date().toLocaleTimeString('ar-EG'),user:'المدير',cust:cust,items:names,total:t,cost:cost,disc:disc,pay:curPay});
+moneyLog.push(today()+' - بيع: '+t+' ج - '+curPay+' - '+names.join(' + '));
+alert('تم البيع ✅ '+t+' ج - '+curPay+' - اتخصم من المخزون');
+cart=[];document.getElementById('disc').value='';document.getElementById('custName').value='';
+renderCart();renderAll();syncUp();
+}
+function editInvoice(idx){
+var it=prompt('اكتب الصنف الجديد اللي عايز تزوده على الفاتورة - مثال: شاي');
+if(!it)return;
+salesLog[idx].items.push(it);
+var add=prompt('تمن الصنف ده كام؟','10');
+salesLog[idx].total+=Number(add||0);
+alert('تم التعديل ✅');
+renderAll();syncUp();
+}
+function delInvoice(idx){
+if(confirm('تحذف الفاتورة دي؟')){salesLog.splice(idx,1);renderAll();syncUp();}
+}
+function saveOpen(){openCash=Number(document.getElementById('openCash').value||0);syncUp();renderAll();}
+function closeShift(){
+var daySales=0;for(var i=0;i<salesLog.length;i++)daySales+=salesLog[i].total;
+var drawer=openCash+daySales-dayExp;
+shifts.push({date:today(),user:'المدير',sales:daySales,exp:dayExp,drawer:drawer,details:salesLog.slice()});
+salesLog=[];exps=[];openCash=drawer;
+document.getElementById('openCash').value=drawer;
+alert('تقفيل ✅ بعت: '+daySales+' - فاضل: '+drawer);
+renderAll();syncUp();
+}function renderAll(){
+var daySales=0;var dayCost=0;var cashT=0;var vodaT=0;var instaT=0;
+for(var i=0;i<salesLog.length;i++){daySales+=salesLog[i].total;dayCost+=salesLog[i].cost;if(salesLog[i].pay=='فودافون كاش')vodaT+=salesLog[i].total;else if(salesLog[i].pay=='انستا باي')instaT+=salesLog[i].total;else cashT+=salesLog[i].total;}
+dayExp=0;for(var j=0;j<exps.length;j++)dayExp+=Number(exps[j][1]);
+var totalBuy=0;var totalBuyPaid=0;var totalBuyLeft=0;
+for(var k=0;k<buys.length;k++){totalBuy+=Number(buys[k][3]);totalBuyPaid+=Number(buys[k][4]||0);totalBuyLeft+=Number(buys[k][5]||0);}
+var totalDebt=0;for(var l=0;l<debts.length;l++)totalDebt+=Number(debts[l][1]);
+var drawer=openCash+daySales-dayExp;
+var ih='<table><tr><th>الصنف</th><th>شراء</th><th>بيع</th><th>بن</th><th>سكر</th><th>لبن</th><th>كوب</th></tr>';
+for(var m=0;m<items.length;m++){ih+='<tr><td>'+items[m][0]+'</td><td>'+items[m][1]+'</td><td>'+items[m][2]+'</td><td>'+items[m][4]+'</td><td>'+items[m][5]+'</td><td>'+items[m][6]+'</td><td>'+items[m][7]+'</td></tr>';}
+ih+='</table>';
+document.getElementById('itemsTable').innerHTML=ih;
+var sh='';for(var n=0;n<stock.length;n++){sh+='<div class="box">'+stock[n][0]+': <b>'+stock[n][1]+'</b></div>';}
+document.getElementById('stockBox').innerHTML=sh||'لسه مفيش';
+var sl='';for(var q2=stockLog.length-1;q2>=0&&q2>stockLog.length-21;q2--)sl+=stockLog[q2]+'<br>';
+document.getElementById('stockLog').innerHTML=sl||'لسه مفيش حركات';
+var bh='';for(var o=0;o<buys.length;o++)bh+='<tr><td>'+buys[o][0]+'</td><td>'+buys[o][1]+'</td><td>'+buys[o][2]+'</td><td>'+buys[o][3]+' ج</td><td>'+(buys[o][4]||0)+' ج</td><td>'+(buys[o][5]||0)+' ج</td></tr>';
+document.getElementById('buyBody').innerHTML=bh||'<tr><td colspan=6>صفر</td></tr>';
+var rl='';for(var r2=0;r2<returns.length;r2++)rl+=returns[r2]+'<br>';
+document.getElementById('returnList').innerHTML=rl||'مفيش مرتجع';
+var ch='';for(var p=0;p<debts.length;p++)ch+=debts[p][0]+' - '+debts[p][1]+' ج - '+ (debts[p][2]||'') +'<br>';
+document.getElementById('custList').innerHTML=debts.length?ch:'مفيش ديون - صفر'+'<br><b>إجمالي: '+totalDebt+' ج</b>';
+var eh='';for(var q=0;q<exps.length;q++)eh+=exps[q][0]+' - '+exps[q][1]+' ج<br>';
+document.getElementById('expList').innerHTML=eh||'لسه مفيش';
+document.getElementById('shiftBox').innerHTML='<div class="box">افتتاح: '+openCash+' ج<br>بعت: <b>'+daySales+' ج</b><br>تكلفة: '+dayCost+' | ربح: '+(daySales-dayCost)+'<br>صرفت: '+dayExp+' ج<br>ديون: '+totalDebt+' ج<br><b>فاضل: '+drawer+' ج</b></div>';
+document.getElementById('cashTotal').innerText=cashT;document.getElementById('vodaTotal').innerText=vodaT;document.getElementById('instaTotal').innerText=instaT;
+var sd='';for(var r=0;r<salesLog.length;r++)sd+=(r+1)+' - '+salesLog[r].time+' - '+salesLog[r].cust+' - '+salesLog[r].items.join(' + ')+' = '+salesLog[r].total+' ج - '+salesLog[r].pay+'<br>';
+document.getElementById('shiftDetails').innerHTML=sd||'لسه مفيش بيع';
+var inv='';for(var iv=0;iv<salesLog.length;iv++)inv+='<div class="box">'+(iv+1)+' - '+salesLog[iv].cust+' - '+salesLog[iv].items.join(' + ')+' = '+salesLog[iv].total+' ج - '+salesLog[iv].pay+' <button onclick="editInvoice('+iv+')">زود صنف +</button> <button onclick="delInvoice('+iv+')">حذف</button></div>';
+document.getElementById('todayInvoices').innerHTML=inv||'مفيش فواتير النهاردة';
+var os='';for(var s=shifts.length-1;s>=0;s--)os+='<div class="box">'+shifts[s].date+' - بيع: '+shifts[s].sales+' | درج: '+shifts[s].drawer+'</div>';
+document.getElementById('oldShifts').innerHTML=os||'لسه مفيش';
+var counts={};for(var ci=0;ci<salesLog.length;ci++){for(var cj=0;cj<salesLog[ci].items.length;cj++){var nm=salesLog[ci].items[cj];counts[nm]=(counts[nm]||0)+1;}}
+var top='';for(var tk in counts)top+=tk+' : '+counts[tk]+' مرة<br>';
+document.getElementById('topItems').innerHTML=top||'لسه مفيش';
+var low='';for(var li=0;li<stock.length;li++){if(stock[li][1]<10)low+=stock[li][0]+' : '+stock[li][1]+' ⚠️<br>';}
+document.getElementById('lowStock').innerHTML=low||'كله تمام ✅';
+document.getElementById('repBox').innerHTML='<div class="box">مبيعات: '+daySales+' ج<br>ربح: '+(daySales-dayCost)+' ج<br>كاش: '+cashT+' | فودافون: '+vodaT+' | انستا: '+instaT+'<br>مشتريات: '+totalBuy+' ج - مدفوع: '+totalBuyPaid+' - باقي عليك: '+totalBuyLeft+' ج<br>مصروفات: '+dayExp+' ج<br>ديون عملاء: '+totalDebt+' ج<br>درج: '+drawer+' ج<br>رأس المال: '+capital+' ج<br>عدد الفواتير: '+salesLog.length+'<br>مرتجع: '+returns.length+'</div>';
+var el='';for(var ei=0;ei<emps.length;ei++)el+='<div class="box"><b>'+emps[ei][0]+'</b> - '+emps[ei][2]+' - راتب: '+emps[ei][3]+' - تليفون: '+emps[ei][1]+' <button onclick="delEmp('+ei+')">حذف موظف ❌</button></div>';
+document.getElementById('empList').innerHTML=el||'مفيش موظفين';
+var sal='';for(var si=0;si<salaries.length;si++)sal+=salaries[si]+'<br>';
+document.getElementById('salaryLog').innerHTML=sal||'مفيش رواتب';
+document.getElementById('moneyBox').innerHTML='<div class="box">رأس المال: '+capital+' ج<br>الخزنة: '+drawer+' ج<br>ديون ليك: '+totalDebt+' ج<br>ديون عليك للموردين: '+totalBuyLeft+' ج</div>';
+var ml='';for(var mi=moneyLog.length-1;mi>=0&&mi>moneyLog.length-21;mi--)ml+=moneyLog[mi]+'<br>';
+document.getElementById('moneyLog').innerHTML=ml||'لسه مفيش';
+renderPhones();
+}
+function itemStatement(){
+var q=(document.getElementById('itemSearch').value||'').trim();
+if(!q){document.getElementById('itemStatement').innerHTML='';return;}
+var sold=0;var bought=0;var left=0;
+for(var i=0;i<salesLog.length;i++){for(var j=0;j<salesLog[i].items.length;j++){if(salesLog[i].items[j].indexOf(q)>-1)sold++;}}
+for(var k=0;k<buys.length;k++){if(buys[k][1].indexOf(q)>-1)bought+=Number(buys[k][2]);}
+for(var l=0;l<stock.length;l++){if(stock[l][0].indexOf(q)>-1)left+=Number(stock[l][1]);}
+document.getElementById('itemStatement').innerHTML='<div class="box">كشف حساب: '+q+'<br>اشتريت: '+bought+'<br>بعت: '+sold+'<br>فاضل: '+left+'<br>من أول الشهر لحد النهاردة</div>';
+}
+function renderPhones(){
+var q=(document.getElementById('phoneSearch').value||'').toLowerCase();
+var h='';
+for(var i=0;i<phones.length;i++){
+if(q&&phones[i].name.toLowerCase().indexOf(q)==-1)continue;
+h+='<div class="box"><b>'+phones[i].name+'</b> - '+phones[i].type+'<br>📞 <a href="tel:'+phones[i].phone+'" style="color:#4ade80;font-size:18px">'+phones[i].phone+'</a><br><small>'+(phones[i].note||'')+'</small></div>';
+}
+document.getElementById('phoneList').innerHTML=h||'مفيش أرقام';
+}
+function addItem(){
+items.push([document.getElementById('nName').value,Number(document.getElementById('nCost').value),Number(document.getElementById('nPrice').value),document.getElementById('nCat').value,Number(document.getElementById('nBean').value||0),Number(document.getElementById('nSugar').value||0),Number(document.getElementById('nMilk').value||0),Number(document.getElementById('nCup').value||0)]);
+renderAll();renderItems();syncUp();alert('تم ✅');
+}
+function addStock(){
+var n=document.getElementById('sNameInput').value.trim();var q=Number(document.getElementById('sQty').value||0);
+if(!n)return alert('اكتب الاسم');
+addToStock(n,q,'إضافة يدوية');document.getElementById('sNameInput').value='';document.getElementById('sQty').value='';renderAll();syncUp();alert('تم ✅');
+}
+function addBuy(){
+var nm=document.getElementById('bName').value.trim();var q=Number(document.getElementById('bQty').value||0);var c=Number(document.getElementById('bCost').value||0);var paid=Number(document.getElementById('bPaid').value||0);var sup=document.getElementById('bSup').value||'مورد';
+if(!nm)return alert('اكتب الاسم');
+var cn=clean(nm);buys.push([today(),cn,q,c,paid,c-paid,sup]);addToStock(cn,q,'فاتورة شراء من '+sup);moneyLog.push(today()+' - شراء: '+c+' ج - مدفوع: '+paid+' - باقي: '+(c-paid)+' - '+cn);
+document.getElementById('bName').value='';document.getElementById('bQty').value='';document.getElementById('bCost').value='';document.getElementById('bPaid').value='';
+renderAll();syncUp();alert('تم ✅ فاتورة - باقي عليك: '+(c-paid)+' ج');
+}
+function addReturn(){
+var n=document.getElementById('rName').value;var q=Number(document.getElementById('rQty').value||0);var rs=document.getElementById('rReason').value;
+deduct(n,q,'مرتجع للمورد: '+rs);returns.push(today()+' - مرتجع: '+q+' '+n+' - '+rs);renderAll();syncUp();alert('تم المرتجع ✅');
+}
+function addDebt(){debts.push([document.getElementById('dName').value,Number(document.getElementById('dAmt').value),document.getElementById('dPhone').value]);renderAll();syncUp();}
+function payDebt(){
+var n=document.getElementById('dName').value;var a=Number(document.getElementById('dAmt').value);
+for(var i=0;i<debts.length;i++){if(debts[i][0]==n){debts[i][1]-=a;if(debts[i][1]<=0)debts.splice(i,1);break;}}
+renderAll();syncUp();alert('تم دفع ✅');
+}
+function addExp(){exps.push([document.getElementById('eName').value,Number(document.getElementById('eAmt').value)]);renderAll();syncUp();}
+function addEmp(){emps.push([document.getElementById('empName').value,document.getElementById('empPhone').value,document.getElementById('empRole').value,document.getElementById('empSalary').value]);phones.push({name:document.getElementById('empName').value+' - '+document.getElementById('empRole').value,phone:document.getElementById('empPhone').value,type:'كاشير',note:'راتب: '+document.getElementById('empSalary').value});renderAll();syncUp();alert('تم إضافة موظف ✅');}
+function delEmp(i){if(confirm('تحذف الموظف ده؟')){emps.splice(i,1);renderAll();syncUp();}}
+function paySalary(){var n=document.getElementById('salName').value;var a=Number(document.getElementById('salAmt').value);salaries.push(today()+' - راتب: '+n+' - '+a+' ج');moneyLog.push(today()+' - راتب: '+n+' - '+a+' ج');renderAll();syncUp();alert('تم نزول الراتب ✅');}
+function setCapital(){capital=Number(document.getElementById('capInput').value||0);renderAll();syncUp();}
+function addMoney(){var d=document.getElementById('mDesc').value;var a=Number(document.getElementById('mAmt').value||0);moneyLog.push(today()+' - '+d+' - '+a+' ج');openCash+=a;renderAll();syncUp();}
+function addPhone(){phones.push({name:document.getElementById('pName').value,phone:document.getElementById('pPhone').value,type:document.getElementById('pType').value,note:document.getElementById('pNote').value});renderAll();syncUp();alert('تم ✅');}
+renderItems();
+syncDown();
+</script>
+</body>
+</html>
